@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autodesk Weave UI - CSS Toolkit</title>
+    
+    <!-- Import modular CSS files -->
+    <link rel="stylesheet" href="src/base/reset.css">
+    <link rel="stylesheet" href="src/base/variables.css">
+    <link rel="stylesheet" href="src/themes/weave-ui-themes.css">
+    <link rel="stylesheet" href="src/base/fonts.css">
+    <link rel="stylesheet" href="src/base/typography.css">
+    <link rel="stylesheet" href="src/components/buttons.css">
+    <link rel="stylesheet" href="src/components/accordions.css">
+    <link rel="stylesheet" href="src/components/tabs.css">
+    <link rel="stylesheet" href="src/components/dropdowns.css">
+    <link rel="stylesheet" href="src/components/forms.css">
+    <link rel="stylesheet" href="src/components/panels.css">
+    <link rel="stylesheet" href="src/components/toolbars.css">
+    <link rel="stylesheet" href="src/components/progress.css">
+    <link rel="stylesheet" href="src/components/scrollbars.css">
+    <link rel="stylesheet" href="src/components/icons-ui-base.css">
+    <link rel="stylesheet" href="src/components/icons-responsive.css">
+    <link rel="stylesheet" href="src/components/icons-ui-widgets.css">
+    <link rel="stylesheet" href="src/layouts/grid.css">
+    <link rel="stylesheet" href="src/layouts/palettes.css">
+    <link rel="stylesheet" href="src/layouts/spacing.css">
+    <link rel="stylesheet" href="src/layouts/weave-ui-layout.css">
+    
+    <!-- Load Weave UI Controller -->
+    <script src="src/js/weave-ui-controller.js"></script>
+    
+    <!-- Load Demo Functionality -->
+    <script src="demo/js/demo.js"></script>
+    
+    <style>
+        /* Minimal demo-specific styles - use Weave UI components for everything else */
+        .component-demo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--adsk-space-lg);
+            margin-bottom: var(--adsk-space-md);
+            /* Allow focus halos to escape */
+            overflow: visible;
+        }
+        
+        .example-row {
+            display: flex;
+            gap: var(--adsk-space-md);
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--adsk-space-sm);
+            /* Allow focus halos to escape */
+            overflow: visible;
+        }
+        
+        .code-block {
+            font-family: var(--adsk-font-family-monospace);
+            font-size: var(--adsk-font-size-xs);
+            white-space: pre-wrap;
+            overflow-x: auto;
+            margin: 0;
+            padding: var(--adsk-space-md);
+            background: var(--adsk-color-bg-container);
+        }
+        
+        /* Copy feedback */
+        .copy-success {
+            color: var(--adsk-color-status-success) !important;
+        }
+        
+        /* Panel wrapper margin */
+        .panel-wrapper {
+            padding: var(--adsk-space-lg);
+        }
+        
+        /* Button container - simplified since drop-shadow escapes containers */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--adsk-space-lg);
+        }
+        
+        /* Constrain width of text buttons in demo */
+        .btn-container .adsk-btn:not(.adsk-btn--icon) {
+            width: 150px;
+        }
+        
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--adsk-space-lg);
+            margin-bottom: var(--adsk-space-lg);
+        }
+        
+        /* Add spacing between main accordion items */
+        .adsk-accordion > .adsk-accordion-item {
+            margin-bottom: var(--adsk-space-md);
+        }
+        
+        /* Ensure all top-level accordion items get spacing */
+        .adsk-accordion-item {
+            margin-bottom: var(--adsk-space-md);
+        }
+        
+        /* Demo-specific: Remove stack gap for input sections to control spacing manually */
+        #input-section .adsk-stack {
+            gap: 0;
+        }
+        
+        /* Demo-specific: Ultra-tight label to input spacing for input showcase */
+        #input-section .adsk-label {
+            margin-bottom: 0 !important;
+        }
+        
+        #input-section .adsk-input-box {
+            margin-top: 0 !important;
+        }
+        
+        /* Demo-specific: Override form group spacing in input section */
+        #input-section .adsk-stack .adsk-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0 !important;
+        }
+        
+        /* Demo-specific: High density mode override for input section */
+        body.density-high #input-section .adsk-label {
+            margin-bottom: 2px !important;
+        }
+    </style>
+</head>
+<body class="theme-light-gray density-medium">
+    <div class="adsk-container">
+        <div class="adsk-panel panel-wrapper">
+            <header class="adsk-panel">
+                <h1>Autodesk Weave UI - CSS Toolkit</h1>
+                <p>Complete component library with live examples and copy-ready code snippets</p>
+            </header>
+            
+            <!-- Interface Bar using Toolbar pattern from icon system -->
+            <section class="adsk-panel">
+            <div style="display: flex; gap: var(--adsk-space-md); align-items: end; margin-bottom: var(--adsk-space-md);">
+                <div>
+                    <label class="adsk-label">Theme</label>
+                    <div class="adsk-dropdown" id="theme-dropdown" style="width: 180px;">
+                        <button class="adsk-dropdown-button has-selection">
+                            <span>Light Gray</span>
+                        </button>
+                        <div class="adsk-dropdown-content">
+                            <div class="adsk-dropdown-item" data-value="light-gray">Light Gray</div>
+                            <div class="adsk-dropdown-item" data-value="dark-gray">Dark Gray</div>
+                            <div class="adsk-dropdown-item" data-value="dark-blue">Dark Blue</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="adsk-label">Density</label>
+                    <div class="adsk-dropdown" id="density-dropdown" style="width: 180px;">
+                        <button class="adsk-dropdown-button has-selection">
+                            <span>Medium Density</span>
+                        </button>
+                        <div class="adsk-dropdown-content">
+                            <div class="adsk-dropdown-item" data-value="high">High Density</div>
+                            <div class="adsk-dropdown-item" data-value="medium">Medium Density</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Component Showcase using Accordions -->
+        <div class="adsk-accordion" style="margin-top: var(--adsk-space-md);">
+            <!-- Accordion Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#accordion-section">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Accordion</span>
+                    </button>
+                </div>
+                <div id="accordion-section" class="adsk-accordion-content">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+                                <div class="adsk-accordion" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <div class="adsk-accordion-item">
+                                        <div class="adsk-accordion-header">
+                                            <button class="adsk-accordion-button" type="button" data-target="#demo-accordion-1" data-open>
+                                                <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                                                <span class="adsk-accordion-title">Example Section 1 (Default Open)</span>
+                                            </button>
+                                        </div>
+                                        <div id="demo-accordion-1" class="adsk-accordion-content adsk-focus-container">
+                                            <p style="padding: var(--adsk-space-md);">Content for the first section goes here.</p>
+                                        </div>
+                                    </div>
+                                    <div class="adsk-accordion-item">
+                                        <div class="adsk-accordion-header">
+                                            <button class="adsk-accordion-button" type="button" data-target="#demo-accordion-2" aria-expanded="false">
+                                                <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                                                <span class="adsk-accordion-title">Example Section 2 (Default Closed)</span>
+                                            </button>
+                                        </div>
+                                        <div id="demo-accordion-2" class="adsk-accordion-content adsk-focus-container">
+                                            <p style="padding: var(--adsk-space-md);">Content for the second section goes here.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;div class="adsk-accordion"&gt;
+    &lt;div class="adsk-accordion-item"&gt;
+        &lt;div class="adsk-accordion-header"&gt;
+            &lt;button class="adsk-accordion-button" type="button" 
+                    data-target="#your-content-id"&gt;
+                &lt;span class="adsk-accordion-icon adsk-icon icon-caret-right-m"&gt;&lt;/span&gt;
+                &lt;span class="adsk-accordion-title"&gt;Your Section Title&lt;/span&gt;
+            &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id="your-content-id" class="adsk-accordion-content adsk-focus-container"&gt;
+            Your content here
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Default Open Accordion - Just add data-open attribute --&gt;
+    &lt;div class="adsk-accordion-item"&gt;
+        &lt;div class="adsk-accordion-header"&gt;
+            &lt;button class="adsk-accordion-button" type="button" 
+                    data-target="#open-content-id" data-open&gt;
+                &lt;span class="adsk-accordion-icon adsk-icon icon-caret-right-m"&gt;&lt;/span&gt;
+                &lt;span class="adsk-accordion-title"&gt;Default Open Section&lt;/span&gt;
+            &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id="open-content-id" class="adsk-accordion-content adsk-focus-container"&gt;
+            This content is open by default
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Programmatic Control --&gt;
+&lt;script&gt;
+// Open an accordion
+AutodeskWeaveUI.accordion.open('#your-content-id');
+
+// Close an accordion  
+AutodeskWeaveUI.accordion.close('#your-content-id');
+
+// Toggle an accordion
+AutodeskWeaveUI.accordion.toggle('#your-content-id');
+&lt;/script&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Button Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#button-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Buttons</span>
+                    </button>
+                </div>
+                <div id="button-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--adsk-space-lg); margin-bottom: var(--adsk-space-md); margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <div>
+                                        <h6 style="margin-bottom: var(--adsk-space-sm); color: var(--adsk-color-text-secondary);">Normal State</h6>
+                                    </div>
+                                    <div>
+                                        <h6 style="margin-bottom: var(--adsk-space-sm); color: var(--adsk-color-text-secondary);">Disabled State</h6>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5>Solid Buttons</h5>
+                                    <div class="btn-grid">
+                                        <div class="btn-container adsk-focus-container">
+                                            <button class="adsk-btn adsk-btn--solid">Text Only</button>
+                                            <button class="adsk-btn adsk-btn--solid">
+                                                <span class="adsk-icon icon-add"></span>
+                                                Icon + Text
+                                            </button>
+                                            <button class="adsk-btn adsk-btn--solid adsk-btn--icon">
+                                                <span class="adsk-icon icon-settings"></span>
+                                            </button>
+                                        </div>
+                                        <div class="btn-container adsk-focus-container">
+                                            <button class="adsk-btn adsk-btn--solid" disabled>Text Only</button>
+                                            <button class="adsk-btn adsk-btn--solid" disabled>
+                                                <span class="adsk-icon icon-add"></span>
+                                                Icon + Text
+                                            </button>
+                                            <button class="adsk-btn adsk-btn--solid adsk-btn--icon" disabled>
+                                                <span class="adsk-icon icon-settings"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5>Outline Buttons</h5>
+                                    <div class="btn-grid">
+                                        <div class="btn-container adsk-focus-container">
+                                            <button class="adsk-btn adsk-btn--outline">Text Only</button>
+                                            <button class="adsk-btn adsk-btn--outline">
+                                                <span class="adsk-icon icon-download"></span>
+                                                Icon + Text
+                                            </button>
+                                            <button class="adsk-btn adsk-btn--outline adsk-btn--icon">
+                                                <span class="adsk-icon icon-external"></span>
+                                            </button>
+                                        </div>
+                                        <div class="btn-container adsk-focus-container">
+                                            <button class="adsk-btn adsk-btn--outline" disabled>Text Only</button>
+                                            <button class="adsk-btn adsk-btn--outline" disabled>
+                                                <span class="adsk-icon icon-download"></span>
+                                                Icon + Text
+                                            </button>
+                                            <button class="adsk-btn adsk-btn--outline adsk-btn--icon" disabled>
+                                                <span class="adsk-icon icon-external"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5>Flat Buttons</h5>
+                                    <div class="btn-grid">
+                                        <div class="btn-container adsk-focus-container">
+                                            <button class="adsk-btn adsk-btn--flat">Text Only</button>
+                                            <button class="adsk-btn adsk-btn--flat">
+                                                <span class="adsk-icon icon-edit"></span>
+                                                Icon + Text
+                                            </button>
+                                            <button class="adsk-btn adsk-btn--flat adsk-btn--icon">
+                                                <span class="adsk-icon icon-more"></span>
+                                            </button>
+                                        </div>
+                                        <div class="btn-container adsk-focus-container">
+                                            <button class="adsk-btn adsk-btn--flat" disabled>Text Only</button>
+                                            <button class="adsk-btn adsk-btn--flat" disabled>
+                                                <span class="adsk-icon icon-edit"></span>
+                                                Icon + Text
+                                            </button>
+                                            <button class="adsk-btn adsk-btn--flat adsk-btn--icon" disabled>
+                                                <span class="adsk-icon icon-more"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Solid Buttons --&gt;
+&lt;button class="adsk-btn adsk-btn--solid"&gt;Text&lt;/button&gt;
+&lt;button class="adsk-btn adsk-btn--solid" disabled&gt;Disabled&lt;/button&gt;
+
+&lt;!-- Icon + Text --&gt;
+&lt;button class="adsk-btn adsk-btn--solid"&gt;
+    &lt;span class="adsk-icon icon-your-icon"&gt;&lt;/span&gt;
+    Your Text
+&lt;/button&gt;
+
+&lt;!-- Icon Only --&gt;
+&lt;button class="adsk-btn adsk-btn--solid adsk-btn--icon"&gt;
+    &lt;span class="adsk-icon icon-your-icon"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Outline Buttons --&gt;
+&lt;button class="adsk-btn adsk-btn--outline"&gt;Text&lt;/button&gt;
+
+&lt;!-- Flat Buttons --&gt;
+&lt;button class="adsk-btn adsk-btn--flat"&gt;Text&lt;/button&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breadcrumbs Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#breadcrumbs-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Breadcrumbs</span>
+                    </button>
+                </div>
+                <div id="breadcrumbs-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+                                
+                                <div>
+                                    <h5 style="margin-top: calc(var(--adsk-space-xl) * 2);">Project Navigation</h5>
+                                    <div class="example-row">
+                                        <nav class="adsk-breadcrumb">
+                                            <a href="#" class="adsk-breadcrumb-item">Project</a>
+                                            <span class="adsk-breadcrumb-separator">></span>
+                                            <a href="#" class="adsk-breadcrumb-item">Assembly</a>
+                                            <span class="adsk-breadcrumb-separator">></span>
+                                            <span class="adsk-breadcrumb-item adsk-breadcrumb-item--current">Component</span>
+                                        </nav>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5 style="margin-top: calc(var(--adsk-space-xl) * 2);">File System Navigation</h5>
+                                    <div class="example-row">
+                                        <nav class="adsk-breadcrumb">
+                                            <a href="#" class="adsk-breadcrumb-item">Documents</a>
+                                            <span class="adsk-breadcrumb-separator">></span>
+                                            <a href="#" class="adsk-breadcrumb-item">CAD Projects</a>
+                                            <span class="adsk-breadcrumb-separator">></span>
+                                            <a href="#" class="adsk-breadcrumb-item">Motor Assembly</a>
+                                            <span class="adsk-breadcrumb-separator">></span>
+                                            <span class="adsk-breadcrumb-item adsk-breadcrumb-item--current">Housing.f3d</span>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Basic Breadcrumb Navigation --&gt;
+&lt;nav class="adsk-breadcrumb"&gt;
+    &lt;a href="#" class="adsk-breadcrumb-item"&gt;Project&lt;/a&gt;
+    &lt;span class="adsk-breadcrumb-separator"&gt;&gt;&lt;/span&gt;
+    &lt;a href="#" class="adsk-breadcrumb-item"&gt;Assembly&lt;/a&gt;
+    &lt;span class="adsk-breadcrumb-separator"&gt;&gt;&lt;/span&gt;
+    &lt;span class="adsk-breadcrumb-item adsk-breadcrumb-item--current"&gt;Component&lt;/span&gt;
+&lt;/nav&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkboxes & Radios Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#checkboxes-radios-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Checkboxes &amp; Radios</span>
+                    </button>
+                </div>
+                <div id="checkboxes-radios-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+
+                    <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                        <h5>Checkboxes</h5>
+                        <div class="adsk-form-group">
+                            <label class="adsk-checkbox">
+                                <input type="checkbox">
+                                <span class="adsk-checkbox-mark"></span>
+                                Check 1
+                            </label>
+                            <label class="adsk-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="adsk-checkbox-mark"></span>
+                                Check 2
+                            </label>
+                            <label class="adsk-checkbox">
+                                <input type="checkbox" id="parent-checkbox">
+                                <span class="adsk-checkbox-mark"></span>
+                                Select all options
+                            </label>
+                            <label class="adsk-checkbox adsk-ml-lg">
+                                <input type="checkbox" class="child-checkbox" data-parent="parent-checkbox">
+                                <span class="adsk-checkbox-mark"></span>
+                                Option A
+                            </label>
+                            <label class="adsk-checkbox adsk-ml-lg">
+                                <input type="checkbox" class="child-checkbox" data-parent="parent-checkbox">
+                                <span class="adsk-checkbox-mark"></span>
+                                Option B
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                        <h5>Radio Buttons</h5>
+                        <div class="adsk-form-group">
+                            <label class="adsk-radio">
+                                <input type="radio" name="export-format" value="step" checked>
+                                <span class="adsk-radio-mark"></span>
+                                            STEP (.step)
+                                        </label>
+                                        <label class="adsk-radio">
+                                            <input type="radio" name="export-format" value="iges">
+                                            <span class="adsk-radio-mark"></span>
+                                            IGES (.iges)
+                                        </label>
+                                        <label class="adsk-radio">
+                                            <input type="radio" name="export-format" value="stl">
+                                            <span class="adsk-radio-mark"></span>
+                                            STL (.stl)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Checkboxes & Radios --&gt;
+&lt;div class="adsk-stack adsk-stack--sm"&gt;
+    &lt;h5&gt;Checkboxes&lt;/h5&gt;
+    &lt;div class="adsk-form-group"&gt;
+        &lt;label class="adsk-checkbox"&gt;
+            &lt;input type="checkbox"&gt;
+            &lt;span class="adsk-checkbox-mark"&gt;&lt;/span&gt;
+            Check 1
+        &lt;/label&gt;
+        &lt;label class="adsk-checkbox"&gt;
+            &lt;input type="checkbox" checked&gt;
+            &lt;span class="adsk-checkbox-mark"&gt;&lt;/span&gt;
+            Check 2
+        &lt;/label&gt;
+        &lt;label class="adsk-checkbox"&gt;
+            &lt;input type="checkbox" id="parent-checkbox"&gt;
+            &lt;span class="adsk-checkbox-mark"&gt;&lt;/span&gt;
+            Select all options
+        &lt;/label&gt;
+        &lt;label class="adsk-checkbox adsk-ml-lg"&gt;
+            &lt;input type="checkbox" class="child-checkbox" data-parent="parent-checkbox"&gt;
+            &lt;span class="adsk-checkbox-mark"&gt;&lt;/span&gt;
+            Option A
+        &lt;/label&gt;
+        &lt;label class="adsk-checkbox adsk-ml-lg"&gt;
+            &lt;input type="checkbox" class="child-checkbox" data-parent="parent-checkbox"&gt;
+            &lt;span class="adsk-checkbox-mark"&gt;&lt;/span&gt;
+            Option B
+        &lt;/label&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="adsk-stack adsk-stack--sm"&gt;
+    &lt;h5&gt;Radio Buttons&lt;/h5&gt;
+    &lt;div class="adsk-form-group"&gt;
+        &lt;label class="adsk-radio"&gt;
+            &lt;input type="radio" name="export-format" value="step" checked&gt;
+            &lt;span class="adsk-radio-mark"&gt;&lt;/span&gt;
+            STEP (.step)
+        &lt;/label&gt;
+        &lt;label class="adsk-radio"&gt;
+            &lt;input type="radio" name="export-format" value="iges"&gt;
+            &lt;span class="adsk-radio-mark"&gt;&lt;/span&gt;
+            IGES (.iges)
+        &lt;/label&gt;
+        &lt;label class="adsk-radio"&gt;
+            &lt;input type="radio" name="export-format" value="stl"&gt;
+            &lt;span class="adsk-radio-mark"&gt;&lt;/span&gt;
+            STL (.stl)
+        &lt;/label&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+                                </div>
+                                    <pre class="code-block">&lt;!-- Basic Checkbox --&gt;
+&lt;label class="adsk-checkbox"&gt;
+    &lt;input type="checkbox"&gt;
+    &lt;span class="adsk-checkbox-mark"&gt;&lt;/span&gt;
+    Your label text
+&lt;/label&gt;
+
+&lt;!-- Parent-Child Checkboxes --&gt;
+&lt;label class="adsk-checkbox"&gt;
+    &lt;input type="checkbox" id="parent-checkbox"&gt;
+    &lt;span class="adsk-checkbox-mark"&gt;&lt;/span&gt;
+    Select all options
+&lt;/label&gt;
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dropdown Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#dropdown-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Dropdown</span>
+                    </button>
+                </div>
+                <div id="dropdown-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Theme Selection</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Interface Theme</label>
+                                        <div class="adsk-dropdown" id="demo-theme-dropdown" style="width: 200px;">
+                                            <button class="adsk-dropdown-button adsk-dropdown-button--selected">
+                                                <span>Light Gray</span>
+                                            </button>
+                                            <div class="adsk-dropdown-content">
+                                                <div class="adsk-dropdown-item adsk-dropdown-item--selected" data-value="light-gray">Light Gray</div>
+                                                <div class="adsk-dropdown-item" data-value="dark-gray">Dark Gray</div>
+                                                <div class="adsk-dropdown-item" data-value="dark-blue">Dark Blue</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: var(--adsk-space-lg);">
+                                    <h5>Density Selection</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">UI Density</label>
+                                        <div class="adsk-dropdown" id="demo-density-dropdown" style="width: 200px;">
+                                            <button class="adsk-dropdown-button adsk-dropdown-button--selected">
+                                                <span>Medium Density</span>
+                                            </button>
+                                            <div class="adsk-dropdown-content">
+                                                <div class="adsk-dropdown-item" data-value="high">High Density</div>
+                                                <div class="adsk-dropdown-item adsk-dropdown-item--selected" data-value="medium">Medium Density</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: var(--adsk-space-lg);">
+                                    <h5>Export Format</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">File Format</label>
+                                        <div class="adsk-dropdown" id="demo-format-dropdown" style="width: 200px;">
+                                            <button class="adsk-dropdown-button">
+                                                <span>Select format...</span>
+                                            </button>
+                                            <div class="adsk-dropdown-content">
+                                                <div class="adsk-dropdown-item" data-value="step">STEP (.step)</div>
+                                                <div class="adsk-dropdown-item" data-value="iges">IGES (.iges)</div>
+                                                <div class="adsk-dropdown-item" data-value="stl">STL (.stl)</div>
+                                                <div class="adsk-dropdown-item" data-value="obj">OBJ (.obj)</div>
+                                                <div class="adsk-dropdown-item" data-value="f3d">Fusion 360 (.f3d)</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Basic Dropdown --&gt;
+&lt;div class="adsk-dropdown" id="my-dropdown" style="width: 200px;"&gt;
+    &lt;button class="adsk-dropdown-button"&gt;
+        &lt;span&gt;Select option...&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="adsk-dropdown-content"&gt;
+        &lt;div class="adsk-dropdown-item" data-value="option1"&gt;Option 1&lt;/div&gt;
+        &lt;div class="adsk-dropdown-item" data-value="option2"&gt;Option 2&lt;/div&gt;
+        &lt;div class="adsk-dropdown-item" data-value="option3"&gt;Option 3&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Pre-selected Dropdown --&gt;
+&lt;div class="adsk-dropdown" id="selected-dropdown" style="width: 200px;"&gt;
+    &lt;button class="adsk-dropdown-button adsk-dropdown-button--selected"&gt;
+        &lt;span&gt;Option 2&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="adsk-dropdown-content"&gt;
+        &lt;div class="adsk-dropdown-item" data-value="option1"&gt;Option 1&lt;/div&gt;
+        &lt;div class="adsk-dropdown-item adsk-dropdown-item--selected" data-value="option2"&gt;Option 2&lt;/div&gt;
+        &lt;div class="adsk-dropdown-item" data-value="option3"&gt;Option 3&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#input-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Input</span>
+                    </button>
+                </div>
+                <div id="input-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Text Input</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Project Name</label>
+                                        <div class="adsk-input-box">
+                                            <input type="text" class="adsk-input-field" placeholder="Enter project name">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Numeric Input</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Tolerance</label>
+                                        <div class="adsk-input-box">
+                                            <input type="number" class="adsk-input-field" placeholder="0.00" step="0.01">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Numeric with Spinners</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Quantity</label>
+                                        <div class="adsk-input-box adsk-input-box--numeric">
+                                            <input type="number" class="adsk-input-field" placeholder="Enter quantity" value="100">
+                                            <div class="adsk-input-spinners">
+                                                <span class="adsk-input-spinner adsk-input-spinner--up" role="button" tabindex="-1"></span>
+                                                <span class="adsk-input-spinner adsk-input-spinner--down" role="button" tabindex="-1"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Content Editable Input</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Description</label>
+                                        <div class="adsk-input-box">
+                                            <div class="adsk-input-content" contenteditable="plaintext-only" data-placeholder="Type description here..."></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Validated Input</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Email Address</label>
+                                        <div class="adsk-input-box" id="email-input-box">
+                                            <input type="email" class="adsk-input-field" id="email-input" placeholder="Enter valid email" value="">
+                                        </div>
+                                        <span class="adsk-text--error" id="email-error" style="font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: none;">Please enter a valid email address</span>
+                                        <span class="adsk-text--success" id="email-success" style="font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: none; color: var(--adsk-color-status-success);">Valid email address</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Text Input --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Label&lt;/label&gt;
+    &lt;div class="adsk-input-box"&gt;
+        &lt;input type="text" class="adsk-input-field" placeholder="Enter text"&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Numeric Input --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Label&lt;/label&gt;
+    &lt;div class="adsk-input-box"&gt;
+        &lt;input type="number" class="adsk-input-field" placeholder="0.00" step="0.01"&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Numeric with Spinners --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Label&lt;/label&gt;
+    &lt;div class="adsk-input-box adsk-input-box--numeric"&gt;
+        &lt;input type="number" class="adsk-input-field" placeholder="Enter number" value="100"&gt;
+        &lt;div class="adsk-input-spinners"&gt;
+            &lt;span class="adsk-input-spinner adsk-input-spinner--up" role="button" tabindex="-1"&gt;&lt;/span&gt;
+            &lt;span class="adsk-input-spinner adsk-input-spinner--down" role="button" tabindex="-1"&gt;&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Content Editable Input --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Label&lt;/label&gt;
+    &lt;div class="adsk-input-box"&gt;
+        &lt;div class="adsk-input-content" contenteditable="plaintext-only" data-placeholder="Type here..."&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Error State --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Label&lt;/label&gt;
+    &lt;div class="adsk-input-box adsk-input-box--error"&gt;
+        &lt;input type="text" class="adsk-input-field" placeholder="Invalid input" value="Invalid value"&gt;
+    &lt;/div&gt;
+    &lt;span class="adsk-text--error"&gt;Error message here&lt;/span&gt;
+&lt;/div&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bars Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#progress-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Progress Bars</span>
+                    </button>
+                </div>
+                <div id="progress-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+                                
+                                <div class="adsk-stack adsk-stack--sm">
+                                    <h5>Determinate Progress Bar</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">File Upload Progress</label>
+                                        <div class="adsk-progress-bar adsk-progress-bar--determinate">
+                                            <div class="adsk-progress-bar--fill" id="determinate-progress" style="width: 0%;"></div>
+                                        </div>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            Animates from 0-100% over 10 seconds automatically
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Static Progress Bar</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Installation Progress</label>
+                                        <div class="adsk-progress-bar adsk-progress-bar--determinate">
+                                            <div class="adsk-progress-bar--fill" style="width: 65%;"></div>
+                                        </div>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            Static example at 65% - Shows how to display known progress values
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Indeterminate Progress Bar</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Processing Data</label>
+                                        <div class="adsk-progress-bar adsk-progress-bar--indeterminate" style="--sweep-duration: 2s;"></div>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            Continuous sweep animation for unknown duration tasks
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Animated Demo</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Simulation Progress</label>
+                                        <div class="adsk-progress-bar adsk-progress-bar--determinate">
+                                            <div class="adsk-progress-bar--fill" id="animated-progress" style="width: 0%; transition: width 0.3s ease;"></div>
+                                        </div>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            <span id="progress-text">0% complete</span> - <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="animateProgress()" style="padding: 0; height: auto; font-size: inherit;">Start Animation</button>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Determinate Progress Bar --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Progress Label&lt;/label&gt;
+    &lt;div class="adsk-progress-bar adsk-progress-bar--determinate"&gt;
+        &lt;div class="adsk-progress-bar--fill" style="width: 65%;"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Indeterminate Progress Bar --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Progress Label&lt;/label&gt;
+    &lt;div class="adsk-progress-bar adsk-progress-bar--indeterminate"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Custom Animation Speed --&gt;
+&lt;div class="adsk-progress-bar adsk-progress-bar--indeterminate" 
+     style="--sweep-duration: 3s;"&gt;&lt;/div&gt;
+
+&lt;!-- JavaScript Example --&gt;
+&lt;script&gt;
+// Update determinate progress
+const progressBar = document.querySelector('.adsk-progress-bar--fill');
+progressBar.style.width = '75%';
+
+// Animate progress over time
+let progress = 0;
+const interval = setInterval(() =&gt; {
+    progress += 1;
+    progressBar.style.width = progress + '%';
+    if (progress &gt;= 100) clearInterval(interval);
+}, 50);
+&lt;/script&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Rings Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#progress-rings-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Progress Rings</span>
+                    </button>
+                </div>
+                <div id="progress-rings-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+                                
+                                <div class="adsk-stack adsk-stack--sm">
+                                    <h5>HIG Gem Progress Ring</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Autodesk "Gem" Spinner</label>
+                                        <div style="display: flex; justify-content: center; padding: var(--adsk-space-lg);">
+                                            <iframe 
+                                                src="src/components/progress-ring-iframe.html" 
+                                                width="80" 
+                                                height="80" 
+                                                frameborder="0"
+                                                style="border: none; background: transparent; overflow: hidden;"
+                                                title="Autodesk HIG Gem Progress Ring">
+                                            </iframe>
+                                        </div>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            The progress ring is a visual representation of content loading.
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <div class="adsk-stack adsk-stack--sm" style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h5>Simple Progress Ring</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Lightweight Circular Spinner</label>
+                                        <div style="display: flex; justify-content: center; padding: var(--adsk-space-lg);">
+                                            <div class="adsk-progress-ring-simple"></div>
+                                        </div>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            CSS-only spinner for general use.
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- HIG Gem Progress Ring (Iframe Embed) --&gt;
+&lt;iframe 
+    src="src/components/progress-ring-iframe.html" 
+    width="80" 
+    height="80" 
+    frameborder="0"
+    style="border: none; background: transparent; overflow: hidden;"
+    title="Autodesk HIG Gem Progress Ring"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Simple Progress Ring (CSS Only) --&gt;
+&lt;div class="adsk-progress-ring-simple"&gt;&lt;/div&gt;
+
+&lt;!-- Customizing Size --&gt;
+&lt;div class="adsk-progress-ring-simple" style="width: 48px; height: 48px;"&gt;&lt;/div&gt;
+
+&lt;!-- Integration Example --&gt;
+&lt;div class="adsk-progress-container"&gt;
+    &lt;div class="adsk-progress-ring-simple"&gt;&lt;/div&gt;
+    &lt;span style="margin-top: 8px; font-size: 12px;"&gt;Loading...&lt;/span&gt;
+&lt;/div&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sliders Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#sliders-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Sliders</span>
+                    </button>
+                </div>
+                <div id="sliders-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+                                
+                                <div class="adsk-stack adsk-stack--sm">
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Basic Slider</label>
+                                        <input type="range" class="adsk-slider" min="0" max="100" value="75">
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            Standard range input with Autodesk styling
+                                        </small>
+                                    </div>
+                                    
+                                    <div class="adsk-form-group" style="margin-top: calc(var(--adsk-space-xl) * 1.5);">
+                                        <label class="adsk-label">Progress Slider</label>
+                                        <input type="range" class="adsk-slider adsk-slider--progress" min="0" max="100" value="65" style="--min: 0; --max: 100; --value: 65;" oninput="this.style.setProperty('--value', this.value)">
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            Slider with visual progress fill showing current value
+                                        </small>
+                                    </div>
+                                    
+                                    <div class="adsk-form-group" style="margin-top: calc(var(--adsk-space-xl) * 1.5);">
+                                        <label class="adsk-label">Disabled Slider</label>
+                                        <input type="range" class="adsk-slider" min="0" max="100" value="50" disabled>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            Non-interactive slider for display-only scenarios
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Basic Slider --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Label&lt;/label&gt;
+    &lt;input type="range" class="adsk-slider" min="0" max="100" value="75"&gt;
+&lt;/div&gt;
+
+&lt;!-- Progress Slider (with value tracking) --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Label&lt;/label&gt;
+    &lt;input type="range" 
+           class="adsk-slider adsk-slider--progress" 
+           min="0" max="100" value="65" 
+           style="--min: 0; --max: 100; --value: 65;" 
+           oninput="this.style.setProperty('--value', this.value)"&gt;
+&lt;/div&gt;
+
+&lt;!-- Disabled Slider --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Your Label&lt;/label&gt;
+    &lt;input type="range" class="adsk-slider" min="0" max="100" value="50" disabled&gt;
+&lt;/div&gt;
+
+&lt;!-- Custom Range --&gt;
+&lt;input type="range" class="adsk-slider" min="-10" max="10" step="0.5" value="2.5"&gt;
+
+&lt;!-- With JavaScript Value Display --&gt;
+&lt;div class="adsk-form-group"&gt;
+    &lt;label class="adsk-label"&gt;Volume: &lt;span id="volume-value"&gt;75&lt;/span&gt;%&lt;/label&gt;
+    &lt;input type="range" class="adsk-slider" min="0" max="100" value="75" 
+           oninput="document.getElementById('volume-value').textContent = this.value"&gt;
+&lt;/div&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#tabs-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Tabs</span>
+                    </button>
+                </div>
+                <div id="tabs-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Live Examples</h4>
+                                
+                                <div class="adsk-stack adsk-stack--sm">
+                                    <h5>Interactive Tab Navigation</h5>
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Component Details Panel</label>
+                                        <div class="adsk-tabs">
+                                            <div class="adsk-tabs-list" role="tablist">
+                                                <button class="adsk-tab" role="tab" aria-selected="true" data-tab="details">
+                                                    <span class="adsk-tab-indicator"></span>
+                                                    <span class="adsk-tab-label">Details</span>
+                                                </button>
+                                                <button class="adsk-tab" role="tab" aria-selected="false" data-tab="activities">
+                                                    <span class="adsk-tab-indicator"></span>
+                                                    <span class="adsk-tab-label">Activities</span>
+                                                </button>
+                                                <button class="adsk-tab" role="tab" aria-selected="false" data-tab="inspector">
+                                                    <span class="adsk-tab-indicator"></span>
+                                                    <span class="adsk-tab-label">Inspector</span>
+                                                </button>
+                                            </div>
+                                            <div class="adsk-tab-content" id="details" role="tabpanel">
+                                                <div style="padding: var(--adsk-space-md);">
+                                                    <h6 style="margin-top: 0;">Component Details</h6>
+                                                    <p style="margin: 0; color: var(--adsk-color-text-secondary);">
+                                                        View comprehensive information about the selected component including properties, dimensions, and material specifications.
+                                                    </p>
+                                                    <div style="margin-top: var(--adsk-space-md); padding: var(--adsk-space-sm); background: var(--adsk-color-bg-subtle); border-radius: var(--adsk-border-radius-small);">
+                                                        <strong>Name:</strong> Component_001<br>
+                                                        <strong>Type:</strong> Assembly<br>
+                                                        <strong>Material:</strong> Aluminum 6061
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="adsk-tab-content" id="activities" role="tabpanel" style="display: none;">
+                                                <div style="padding: var(--adsk-space-md);">
+                                                    <h6 style="margin-top: 0;">Recent Activities</h6>
+                                                    <p style="margin: 0; color: var(--adsk-color-text-secondary);">
+                                                        Track recent changes and modifications to this component.
+                                                    </p>
+                                                    <div style="margin-top: var(--adsk-space-md);">
+                                                        <div style="padding: var(--adsk-space-xs) 0; border-bottom: 1px solid var(--adsk-color-border-subtle);">
+                                                            <strong>Modified</strong> - 2 hours ago
+                                                        </div>
+                                                        <div style="padding: var(--adsk-space-xs) 0; border-bottom: 1px solid var(--adsk-color-border-subtle);">
+                                                            <strong>Created</strong> - 1 day ago
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="adsk-tab-content" id="inspector" role="tabpanel" style="display: none;">
+                                                <div style="padding: var(--adsk-space-md);">
+                                                    <h6 style="margin-top: 0;">Inspector Properties</h6>
+                                                    <p style="margin: 0; color: var(--adsk-color-text-secondary);">
+                                                        Advanced inspection tools and detailed property analysis.
+                                                    </p>
+                                                    <div style="margin-top: var(--adsk-space-md);">
+                                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--adsk-space-sm); font-size: var(--adsk-font-size-sm);">
+                                                            <div><strong>Volume:</strong> 2.4 cm³</div>
+                                                            <div><strong>Mass:</strong> 6.5 g</div>
+                                                            <div><strong>Surface Area:</strong> 12.8 cm²</div>
+                                                            <div><strong>Density:</strong> 2.7 g/cm³</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            Click tabs to switch between different content panels
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>Copy-Ready HTML</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">HTML Snippet</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Tab Navigation Component --&gt;
+&lt;div class="adsk-tabs"&gt;
+    &lt;div class="adsk-tabs-list" role="tablist"&gt;
+        &lt;button class="adsk-tab" role="tab" aria-selected="true" data-tab="details"&gt;
+            &lt;span class="adsk-tab-indicator"&gt;&lt;/span&gt;
+            &lt;span class="adsk-tab-label"&gt;Details&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button class="adsk-tab" role="tab" aria-selected="false" data-tab="activities"&gt;
+            &lt;span class="adsk-tab-indicator"&gt;&lt;/span&gt;
+            &lt;span class="adsk-tab-label"&gt;Activities&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button class="adsk-tab" role="tab" aria-selected="false" data-tab="inspector"&gt;
+            &lt;span class="adsk-tab-indicator"&gt;&lt;/span&gt;
+            &lt;span class="adsk-tab-label"&gt;Inspector&lt;/span&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Tab Content Panels --&gt;
+    &lt;div class="adsk-tab-content" id="details" role="tabpanel"&gt;
+        &lt;p&gt;Details content goes here...&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="adsk-tab-content" id="activities" role="tabpanel" style="display: none;"&gt;
+        &lt;p&gt;Activities content goes here...&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="adsk-tab-content" id="inspector" role="tabpanel" style="display: none;"&gt;
+        &lt;p&gt;Inspector content goes here...&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- JavaScript for Tab Functionality --&gt;
+&lt;script&gt;
+document.querySelectorAll('.adsk-tab').forEach(tab =&gt; {
+    tab.addEventListener('click', () =&gt; {
+        // Update active tab
+        tab.parentElement.querySelectorAll('.adsk-tab').forEach(t =&gt; 
+            t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        
+        // Show corresponding content
+        const targetId = tab.getAttribute('data-tab');
+        tab.closest('.adsk-tabs').querySelectorAll('.adsk-tab-content').forEach(content =&gt; {
+            content.style.display = content.id === targetId ? 'block' : 'none';
+        });
+    });
+});
+&lt;/script&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typography and Color Component Panel -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#typography-color-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Typography & Color</span>
+                    </button>
+                </div>
+                <div id="typography-color-section" class="adsk-accordion-content adsk-focus-container">
+                    <div class="adsk-panel" style="margin: var(--adsk-space-md) 0;">
+                        <div class="component-demo-grid">
+                            <div>
+                                <h4>Typography Hierarchy</h4>
+                                
+                                <div class="adsk-stack adsk-stack--sm">
+                                    <div class="adsk-form-group">
+                                        <label class="adsk-label">Component Label</label>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs); margin-top: var(--adsk-space-xs); display: block;">
+                                            Standard form labels and component descriptions
+                                        </small>
+                                    </div>
+                                    
+                                    <div style="margin-top: calc(var(--adsk-space-xl) * 1.5);">
+                                        <h1>Design System Heading 1</h1>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs);">
+                                            Main page titles and major section headers
+                                        </small>
+                                    </div>
+                                    
+                                    <div style="margin-top: var(--adsk-space-lg);">
+                                        <h2>Design System Heading 2</h2>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs);">
+                                            Section headers and panel titles
+                                        </small>
+                                    </div>
+                                    
+                                    <div style="margin-top: var(--adsk-space-lg);">
+                                        <h3>Design System Heading 3</h3>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs);">
+                                            Subsection headers and component group titles
+                                        </small>
+                                    </div>
+                                    
+                                    <div style="margin-top: var(--adsk-space-lg);">
+                                        <h4>Design System Heading 4</h4>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs);">
+                                            Content headers and feature titles
+                                        </small>
+                                    </div>
+                                    
+                                    <div style="margin-top: var(--adsk-space-lg);">
+                                        <h5>Design System Heading 5</h5>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs);">
+                                            Small section headers and list titles
+                                        </small>
+                                    </div>
+                                    
+                                    <div style="margin-top: var(--adsk-space-lg);">
+                                        <h6>Design System Heading 6</h6>
+                                        <small style="color: var(--adsk-color-text-tertiary); font-size: var(--adsk-font-size-xs);">
+                                            Uppercase small headers and metadata labels
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-top: calc(var(--adsk-space-xl) * 2);">
+                                    <h4>Color System Overview</h4>
+                                    <div class="adsk-stack adsk-stack--sm">
+                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--adsk-space-md); margin-top: var(--adsk-space-md);">
+                                            <div style="padding: var(--adsk-space-md); background: var(--adsk-color-bg-container); border-radius: var(--adsk-border-radius-small); border: 1px solid var(--adsk-color-border-subtle);">
+                                                <h6 style="margin: 0 0 var(--adsk-space-sm) 0;">Text Colors</h6>
+                                                <div style="font-size: var(--adsk-font-size-sm);">
+                                                    <div style="color: var(--adsk-color-text-primary); margin-bottom: var(--adsk-space-xs);">Primary Text</div>
+                                                    <div style="color: var(--adsk-color-text-secondary); margin-bottom: var(--adsk-space-xs);">Secondary Text</div>
+                                                    <div style="color: var(--adsk-color-text-tertiary); margin-bottom: var(--adsk-space-xs);">Tertiary Text</div>
+                                                    <div style="color: var(--adsk-color-text-link);">Link Text</div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div style="padding: var(--adsk-space-md); background: var(--adsk-color-bg-container); border-radius: var(--adsk-border-radius-small); border: 1px solid var(--adsk-color-border-subtle);">
+                                                <h6 style="margin: 0 0 var(--adsk-space-sm) 0;">Status Colors</h6>
+                                                <div style="font-size: var(--adsk-font-size-sm);">
+                                                    <div style="color: var(--adsk-color-status-error); margin-bottom: var(--adsk-space-xs);">Error State</div>
+                                                    <div style="color: var(--adsk-color-status-warning); margin-bottom: var(--adsk-space-xs);">Warning State</div>
+                                                    <div style="color: var(--adsk-color-status-success); margin-bottom: var(--adsk-space-xs);">Success State</div>
+                                                    <div style="color: var(--adsk-color-status-info);">Info State</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--adsk-space-md); margin-top: var(--adsk-space-md);">
+                                            <div style="padding: var(--adsk-space-md); background: var(--adsk-color-bg-container); border-radius: var(--adsk-border-radius-small); border: 1px solid var(--adsk-color-border-subtle);">
+                                                <h6 style="margin: 0 0 var(--adsk-space-sm) 0;">Background Levels</h6>
+                                                <div style="font-size: var(--adsk-font-size-sm);">
+                                                    <div style="padding: var(--adsk-space-xs); background: var(--adsk-color-bg-primary); margin-bottom: var(--adsk-space-xs); border-radius: 2px;">Primary</div>
+                                                    <div style="padding: var(--adsk-space-xs); background: var(--adsk-color-bg-secondary); margin-bottom: var(--adsk-space-xs); border-radius: 2px;">Secondary</div>
+                                                    <div style="padding: var(--adsk-space-xs); background: var(--adsk-color-bg-tertiary); margin-bottom: var(--adsk-space-xs); border-radius: 2px;">Tertiary</div>
+                                                    <div style="padding: var(--adsk-space-xs); background: var(--adsk-color-bg-container); border-radius: 2px;">Container</div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div style="padding: var(--adsk-space-md); background: var(--adsk-color-bg-container); border-radius: var(--adsk-border-radius-small); border: 1px solid var(--adsk-color-border-subtle);">
+                                                <h6 style="margin: 0 0 var(--adsk-space-sm) 0;">Border Colors</h6>
+                                                <div style="font-size: var(--adsk-font-size-sm);">
+                                                    <div style="padding: var(--adsk-space-xs); border: 1px solid var(--adsk-color-border-subtle); margin-bottom: var(--adsk-space-xs); border-radius: 2px;">Subtle</div>
+                                                    <div style="padding: var(--adsk-space-xs); border: 1px solid var(--adsk-color-border-default); margin-bottom: var(--adsk-space-xs); border-radius: 2px;">Default</div>
+                                                    <div style="padding: var(--adsk-space-xs); border: 1px solid var(--adsk-color-border-strong); margin-bottom: var(--adsk-space-xs); border-radius: 2px;">Strong</div>
+                                                    <div style="padding: var(--adsk-space-xs); border: 1px solid var(--adsk-color-border-focus); border-radius: 2px;">Focus</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4>CSS Variables Reference</h4>
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">Custom Element Variables</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">/* Typography Variables */
+font-family: var(--adsk-font-family-base);
+font-size: var(--adsk-font-size-base);
+font-weight: var(--adsk-font-weight-medium);
+line-height: var(--adsk-line-height-base);
+
+/* Text Color Variables */
+color: var(--adsk-color-text-primary);
+color: var(--adsk-color-text-secondary);
+color: var(--adsk-color-text-tertiary);
+color: var(--adsk-color-text-link);
+
+/* Background Variables */
+background: var(--adsk-color-bg-primary);
+background: var(--adsk-color-bg-secondary);
+background: var(--adsk-color-bg-container);
+background: var(--adsk-color-bg-modal);
+
+/* Border Variables */
+border: 1px solid var(--adsk-color-border-subtle);
+border: 1px solid var(--adsk-color-border-default);
+border: 1px solid var(--adsk-color-border-strong);
+border: 1px solid var(--adsk-color-border-focus);
+
+/* Status Color Variables */
+color: var(--adsk-color-status-error);
+color: var(--adsk-color-status-warning);
+color: var(--adsk-color-status-success);
+color: var(--adsk-color-status-info);
+
+/* Spacing Variables (Density-Aware) */
+/* High Density (default) - Compact for CAD apps */
+margin: var(--adsk-space-xs);   /* 4px */
+margin: var(--adsk-space-sm);   /* 8px */
+margin: var(--adsk-space-md);   /* 12px */
+margin: var(--adsk-space-lg);   /* 16px */
+margin: var(--adsk-space-xl);   /* 24px */
+
+/* Medium Density - More spacious for general apps */
+/* Use these for medium density contexts */
+margin: var(--adsk-space-medium-xs);   /* 8px */
+margin: var(--adsk-space-medium-sm);   /* 12px */
+margin: var(--adsk-space-medium-md);   /* 16px */
+margin: var(--adsk-space-medium-lg);   /* 24px */
+margin: var(--adsk-space-medium-xl);   /* 32px */
+
+/* Border Radius Variables */
+border-radius: var(--adsk-border-radius-small);
+border-radius: var(--adsk-border-radius-medium);
+border-radius: var(--adsk-border-radius-large);
+
+/* Example: Custom Component */
+.my-custom-card {
+    background: var(--adsk-color-bg-container);
+    border: 1px solid var(--adsk-color-border-subtle);
+    border-radius: var(--adsk-border-radius-medium);
+    padding: var(--adsk-space-md);
+    color: var(--adsk-color-text-primary);
+}
+
+.my-custom-card:hover {
+    border-color: var(--adsk-color-border-default);
+    box-shadow: var(--adsk-halo-hover);
+}</pre>
+                                </div>
+                                
+                                <div class="adsk-panel" style="background: var(--adsk-color-bg-container); margin-top: var(--adsk-space-md);">
+                                    <div class="adsk-panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: var(--adsk-font-size-sm);">Typography HTML Examples</span>
+                                        <button class="adsk-btn adsk-btn--flat adsk-btn--small" onclick="copyCode(this)">
+                                            <span class="adsk-icon icon-copy"></span>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre class="code-block">&lt;!-- Form Labels --&gt;
+&lt;label class="adsk-label"&gt;Component Label&lt;/label&gt;
+
+&lt;!-- Heading Hierarchy --&gt;
+&lt;h1&gt;Main Page Title&lt;/h1&gt;
+&lt;h2&gt;Section Header&lt;/h2&gt;
+&lt;h3&gt;Subsection Header&lt;/h3&gt;
+&lt;h4&gt;Content Header&lt;/h4&gt;
+&lt;h5&gt;Small Section Header&lt;/h5&gt;
+&lt;h6&gt;Metadata Label&lt;/h6&gt;
+
+&lt;!-- Typography Utility Classes --&gt;
+&lt;p class="adsk-text-lg adsk-text-medium"&gt;Large medium text&lt;/p&gt;
+&lt;p class="adsk-text-sm adsk-text-secondary"&gt;Small secondary text&lt;/p&gt;
+&lt;p class="adsk-text-xs adsk-text-tertiary"&gt;Extra small tertiary text&lt;/p&gt;
+
+&lt;!-- Status Text --&gt;
+&lt;p class="adsk-text-error"&gt;Error message&lt;/p&gt;
+&lt;p class="adsk-text-warning"&gt;Warning message&lt;/p&gt;
+&lt;p class="adsk-text-success"&gt;Success message&lt;/p&gt;
+&lt;p class="adsk-text-info"&gt;Info message&lt;/p&gt;
+
+&lt;!-- Code and Monospace --&gt;
+&lt;code&gt;inline code&lt;/code&gt;
+&lt;pre&gt;&lt;code&gt;code block&lt;/code&gt;&lt;/pre&gt;
+&lt;p class="adsk-text-mono"&gt;Monospace text&lt;/p&gt;</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Listen for dropdown selection events from weave-ui-controller
+        window.addEventListener('weave-dropdown-selected', function(event) {
+            const { dropdown, value } = event.detail;
+            
+            // Handle main theme changes (both theme-dropdown and demo-theme-dropdown)
+            if (dropdown === 'theme-dropdown' || dropdown === 'demo-theme-dropdown') {
+                AutodeskWeaveUI.setTheme(value);
+            }
+            // Handle main density changes (both density-dropdown and demo-density-dropdown)
+            else if (dropdown === 'density-dropdown' || dropdown === 'demo-density-dropdown') {
+                AutodeskWeaveUI.setDensity(value);
+            }
+            // Handle demo format dropdown (just for demonstration)
+            else if (dropdown === 'demo-format-dropdown') {
+                console.log(`File format selected: ${value}`);
+                // In a real app, you'd handle the format selection here
+            }
+        });
+        
+        // Initialize accordion functionality on DOM load (let weave-ui-controller handle accordions)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize expanded state for the first main accordion
+            const expandedButton = document.querySelector('.adsk-accordion-button[aria-expanded="true"]');
+            if (expandedButton) {
+                const icon = expandedButton.querySelector('.adsk-accordion-icon');
+                if (icon) {
+                    icon.style.transform = 'rotate(90deg)'; // Start down-pointing for expanded
+                }
+            }
+        });
+    </script>
+</body>
+</html>

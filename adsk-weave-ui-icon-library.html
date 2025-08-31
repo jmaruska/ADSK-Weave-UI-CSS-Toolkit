@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autodesk Complete Icon System</title>
+    
+    <!-- Load Weave Design System (same as working library) -->
+    <link rel="stylesheet" href="src/base/reset.css">
+    <link rel="stylesheet" href="src/base/variables.css">
+    <link rel="stylesheet" href="src/themes/weave-ui-themes.css">
+    <link rel="stylesheet" href="src/base/fonts.css">
+    <link rel="stylesheet" href="src/base/typography.css">
+    <link rel="stylesheet" href="src/components/forms.css">
+    <link rel="stylesheet" href="src/components/dropdowns.css">
+    <link rel="stylesheet" href="src/components/panels.css">
+    <link rel="stylesheet" href="src/layouts/grid.css">
+    <link rel="stylesheet" href="src/layouts/spacing.css">
+    <link rel="stylesheet" href="src/layouts/weave-ui-layout.css">
+    <link rel="stylesheet" href="src/components/icons-ui-base.css">
+    <link rel="stylesheet" href="src/components/icons-responsive.css">
+    <link rel="stylesheet" href="src/components/icons-ui-widgets.css">
+    <link rel="stylesheet" href="src/components/accordions.css">
+    
+    <!-- Load Weave UI Controller -->
+    <script src="src/js/weave-ui-controller.js"></script>
+    
+    <style>
+        /* Demo-specific styles (based on working library) */
+        .icon-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: var(--adsk-space-md);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .icon-demo-sample {
+            display: flex;
+            flex-direction: column;
+            height: 100px;
+            align-items: center;
+            padding: var(--adsk-space-md);
+            background: var(--adsk-color-bg-primary);
+            border: 0px solid var(--adsk-color-border-subtle);
+            border-radius: var(--adsk-border-radius-extra-small);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .icon-demo-sample:hover {
+            background: var(--adsk-color-bg-field-hover);
+            border-color: var(--adsk-color-accent-primary);
+        }
+        
+        .icon-demo-sample .adsk-icon {
+            font-size: 24px;
+            margin-bottom: var(--adsk-space-xs);
+        }
+        
+        .icon-demo-sample label {
+            font-size: 11px;
+            color: var(--adsk-color-text-secondary);
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+        
+        /* Density overrides for display */
+        .density-high .icon-demo-sample .adsk-icon {
+            font-size: 16px;
+        }
+        
+        /* Section styling */
+        .icon-section {
+            margin-bottom: var(--adsk-space-xl);
+        }
+        
+        .icon-section h2 {
+            margin-bottom: var(--adsk-space-md);
+            padding-bottom: var(--adsk-space-sm);
+            border-bottom: 1px solid var(--adsk-color-border-strong);
+        }
+        
+        .section-description {
+            color: var(--adsk-color-text-secondary);
+            margin-bottom: var(--adsk-space-lg);
+        }
+        
+        /* Status icons specific styling */
+        .status-icon-sample .adsk-icon {
+            font-size: inherit !important; /* Keep native sizes */
+        }
+        
+        .density-high .status-icon-sample .adsk-icon {
+            font-size: inherit !important; /* Don't override status icon sizes */
+        }
+        
+        /* Widget icons specific styling */
+        .widget-icon-sample {
+            border: 1px dashed var(--adsk-color-border-subtle);
+        }
+        
+        .widget-sizes {
+            display: flex;
+            gap: var(--adsk-space-sm);
+            margin-bottom: var(--adsk-space-xs);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .widget-size-demo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        
+        .widget-size-label {
+            font-size: 9px;
+            color: var(--adsk-color-text-tertiary);
+        }
+        
+        /* Copy feedback styling */
+        .copied-feedback {
+            font-size: 9px;
+            color: var(--adsk-color-success);
+            font-weight: 600;
+        }
+        
+        /* Panel wrapper margin */
+        .panel-wrapper {
+            padding: var(--adsk-space-lg);
+        }
+
+        /* Ensure all top-level accordion items get spacing */
+        .adsk-accordion-item {
+            margin-bottom: var(--adsk-space-md);
+        }
+    </style>
+</head>
+<body class="theme-light-gray density-medium">
+    <div class="adsk-container">
+        <div class="adsk-panel panel-wrapper">
+            <header class="adsk-panel">
+                <h1>Autodesk Weave UI - Icon Library</h1>
+                <p>Comprehensive icon library: 163 responsive icons + 4 status icons + 29 UI widgets</p>
+            </header>
+            
+            <!-- Interface Bar -->
+            <section class="adsk-panel">
+            <div style="display: flex; gap: var(--adsk-space-md); align-items: end; margin-bottom: var(--adsk-space-md);">
+                <div>
+                    <label class="adsk-label">Theme</label>
+                    <div class="adsk-dropdown" id="theme-dropdown" style="width: 180px;">
+                        <button class="adsk-dropdown-button has-selection">
+                            <span>Light Gray</span>
+                        </button>
+                        <div class="adsk-dropdown-content">
+                            <div class="adsk-dropdown-item" data-value="light-gray">Light Gray</div>
+                            <div class="adsk-dropdown-item" data-value="dark-gray">Dark Gray</div>
+                            <div class="adsk-dropdown-item" data-value="dark-blue">Dark Blue</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="adsk-label">Density</label>
+                    <div class="adsk-dropdown" id="density-dropdown" style="width: 180px;">
+                        <button class="adsk-dropdown-button has-selection">
+                            <span>Medium Density</span>
+                        </button>
+                        <div class="adsk-dropdown-content">
+                            <div class="adsk-dropdown-item" data-value="high">High Density</div>
+                            <div class="adsk-dropdown-item" data-value="medium">Medium Density</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="flex: 1;"></div> <!-- Flex spacer -->
+                
+                <div style="width: 300px;">
+                    <label class="adsk-label">Filter Icons</label>
+                    <div class="adsk-input-box">
+                        <input type="text" class="adsk-input-field" placeholder="Filter icons by name..." id="icon-filter">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Icon System Sections -->
+        <div class="adsk-accordion" style="margin-top: var(--adsk-space-md);"">
+            <!-- Responsive Icons Section -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#responsive-section" aria-expanded="true">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Responsive Icons (163 pairs)</span>
+                    </button>
+                </div>
+                <div id="responsive-section" class="adsk-accordion-content adsk-accordion-open">
+                    <section class="icon-section">
+                        <p class="section-description">
+                            Auto-responsive icons that switch between 16px and 24px artwork based on density context.
+                            Perfect for application features, content identification, and user actions. Click to copy icon class name.
+                        </p>
+                        <div id="responsive-container" class="icon-demo-grid"></div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Status Icons Section -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#status-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">Status Icons (4 fixed sizes)</span>
+                    </button>
+                </div>
+                <div id="status-section" class="adsk-accordion-content">
+                    <section class="icon-section">
+                        <p class="section-description">
+                            Fixed-size status indicators with specific pixel dimensions for alerts, errors, and completion states.
+                        </p>
+                        <div id="status-container" class="icon-demo-grid"></div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- UI Widgets Section -->
+            <div class="adsk-accordion-item">
+                <div class="adsk-accordion-header">
+                    <button class="adsk-accordion-button" type="button" data-target="#widget-section" aria-expanded="false">
+                        <span class="adsk-accordion-icon adsk-icon icon-caret-right-m"></span>
+                        <span class="adsk-accordion-title">UI Widgets (29 variations)</span>
+                    </button>
+                </div>
+                <div id="widget-section" class="adsk-accordion-content">
+                    <section class="icon-section">
+                        <p class="section-description">
+                            Interface elements like carets, checkmarks, and controls available in multiple sizes (xs, s, m, l).
+                        </p>
+                        <div id="widget-container" class="icon-demo-grid"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete list of 163 responsive icon pairs (each with 16px + 24px variants)
+        const responsiveIcons = [
+            'add', 'add-folder', 'add-member', 'add-page', 'alert', 'archive', 'area-post', 'attach', 'attachment', 'back',
+            'bill-stack', 'billing', 'bookmark', 'building', 'calendar', 'caret-down', 'caret-left', 'caret-right', 'caret-up', 'cart-empty',
+            'cart-full', 'chat', 'checklist', 'checkmark', 'clock', 'closed-captioning', 'cloud', 'collaboration', 'collapse-panel', 'comment',
+            'compare', 'complete', 'copy', 'cta-arrow-right', 'dashboard', 'device-desktop', 'device-mobile', 'device-tablet', 'devices', 'document-management',
+            'down', 'download', 'edit', 'edit-profile', 'education', 'error', 'expand-panel', 'export-move', 'external', 'external-link',
+            'favorite', 'featured', 'feedback', 'field', 'file-assembly', 'file-audio', 'file-document', 'file-generic', 'file-image', 'file-part',
+            'file-pdf', 'file-presentation', 'file-spreadsheet', 'file-video', 'file-zip', 'filter', 'filter-tokens', 'flag', 'folder', 'folder-open',
+            'forums', 'forward', 'globe', 'graph', 'grid', 'help', 'hidden', 'hierarchy', 'home', 'import',
+            'inbox', 'info', 'item', 'link', 'list', 'location', 'lock', 'mail', 'manage-access', 'maximize',
+            'minimize', 'more', 'more-vertical', 'mute', 'not-editable', 'notification', 'notification-off', 'online-viewers', 'paste', 'permission-group',
+            'permission-individual', 'photos', 'pin', 'placeholder', 'playback-fast-forward', 'playback-go-to-end', 'playback-go-to-start', 'playback-loop', 'playback-next', 'playback-pause',
+            'playback-play', 'playback-previous', 'playback-record', 'playback-rewind', 'playback-shuffle', 'playback-stop', 'print', 'products-and-services', 'profile', 'project-management',
+            'properties', 'publish', 'quantities', 'recent-file', 'recommend', 'redo', 'rename', 'report', 'save', 'save-as',
+            'search', 'security', 'select-all', 'select-none', 'service', 'settings', 'share', 'social-blog', 'social-facebook', 'social-instagram',
+            'social-linkedin', 'social-twitter', 'social-youtube', 'sort', 'subscription', 'support', 'survey-equipment', 'sync', 'tag', 'trash',
+            'tree-view', 'unavailable', 'undo', 'unlink', 'unlock', 'unpin', 'up', 'upload', 'user-inactive', 'visible',
+            'volume', 'zoom-in', 'zoom-out'
+        ];
+
+        // Status icons (fixed sizes)
+        const statusIcons = [
+            { name: 'alert-12', size: '12px' },
+            { name: 'complete-12', size: '12px' },
+            { name: 'error-12', size: '12px' },
+            { name: 'alert-20', size: '20px' }
+        ];
+
+        // UI Widget icons with their available sizes
+        const uiWidgets = [
+            { base: 'caret-down', sizes: ['xs', 's', 'm'] },
+            { base: 'caret-left', sizes: ['xs', 's', 'm'] },
+            { base: 'caret-right', sizes: ['xs', 's', 'm'] },
+            { base: 'caret-up', sizes: ['xs', 's', 'm'] },
+            { base: 'checkmark', sizes: ['xs', 's'] },
+            { base: 'close', sizes: ['xs', 's', 'm', 'l'] },
+            { base: 'ellipsis', sizes: ['xs', 's', 'm'] },
+            { base: 'hamburger-close', sizes: ['m'] },
+            { base: 'hamburger-default', sizes: ['m'] },
+            { base: 'hold', sizes: ['xs', 's'] },
+            { base: 'operator-minus', sizes: ['xs', 's'] },
+            { base: 'operator-plus', sizes: ['xs', 's'] }
+        ];
+
+        // Populate the responsive icons
+        const responsiveContainer = document.getElementById('responsive-container');
+        responsiveIcons.forEach(iconName => {
+            const iconSample = document.createElement('div');
+            iconSample.className = 'icon-demo-sample';
+            iconSample.innerHTML = `
+                <span class="adsk-icon icon-${iconName}"></span>
+                <label>icon-${iconName}</label>
+            `;
+            iconSample.addEventListener('click', () => copyToClipboard(`icon-${iconName}`, iconSample));
+            responsiveContainer.appendChild(iconSample);
+        });
+
+        // Populate the status icons
+        const statusContainer = document.getElementById('status-container');
+        statusIcons.forEach(icon => {
+            const iconSample = document.createElement('div');
+            iconSample.className = 'icon-demo-sample status-icon-sample';
+            iconSample.innerHTML = `
+                <span class="adsk-icon icon-${icon.name}" style="font-size: ${icon.size};"></span>
+                <label>icon-${icon.name} (${icon.size})</label>
+            `;
+            iconSample.addEventListener('click', () => copyToClipboard(`icon-${icon.name}`, iconSample));
+            statusContainer.appendChild(iconSample);
+        });
+
+        // Populate the UI widgets
+        const widgetContainer = document.getElementById('widget-container');
+        uiWidgets.forEach(widget => {
+            const iconSample = document.createElement('div');
+            iconSample.className = 'icon-demo-sample widget-icon-sample';
+            
+            const sizesHtml = widget.sizes.map(size => `
+                <div class="widget-size-demo">
+                    <span class="adsk-icon icon-${widget.base}-${size}"></span>
+                    <span class="widget-size-label">${size}</span>
+                </div>
+            `).join('');
+            
+            iconSample.innerHTML = `
+                <div class="widget-sizes">${sizesHtml}</div>
+                <label>icon-${widget.base}-[${widget.sizes.join('|')}]</label>
+            `;
+            iconSample.addEventListener('click', () => copyToClipboard(`icon-${widget.base}`, iconSample));
+            widgetContainer.appendChild(iconSample);
+        });
+
+        // Icon filtering
+        const filterInput = document.getElementById('icon-filter');
+        filterInput.addEventListener('input', function() {
+            const filterValue = this.value.toLowerCase();
+            const iconSamples = document.querySelectorAll('.icon-demo-sample');
+            
+            iconSamples.forEach(sample => {
+                const label = sample.querySelector('label').textContent.toLowerCase();
+                const isVisible = label.includes(filterValue);
+                sample.style.display = isVisible ? 'flex' : 'none';
+            });
+        });
+
+        // Copy to clipboard functionality
+        function copyToClipboard(text, element) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalContent = element.innerHTML;
+                    element.innerHTML = `<div class="copied-feedback">Copied: ${text}</div>`;
+                    setTimeout(() => {
+                        element.innerHTML = originalContent;
+                    }, 1000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+            }
+        }
+        
+        // Listen for dropdown selection events from weave-ui-controller
+        window.addEventListener('weave-dropdown-selected', function(event) {
+            const { dropdown, value } = event.detail;
+            
+            // Handle theme changes
+            if (dropdown === 'theme-dropdown') {
+                document.body.className = document.body.className.replace(/theme-[a-z-]+/, `theme-${value}`);
+            }
+            // Handle density changes  
+            else if (dropdown === 'density-dropdown') {
+                document.body.className = document.body.className.replace(/density-[a-z-]+/, `density-${value}`);
+            }
+        });
+        
+        // Debug: Listen for dropdown toggle events to see what weave-ui-controller is doing
+        window.addEventListener('weave-dropdown-toggled', function(event) {
+            console.log('Dropdown toggled:', event.detail);
+            
+            // Check what happened to the dropdown content
+            const dropdown = document.getElementById(event.detail.dropdown);
+            if (dropdown) {
+                const content = dropdown.querySelector('.adsk-dropdown-content');
+                if (content) {
+                    console.log('Content element after toggle:', {
+                        display: window.getComputedStyle(content).display,
+                        position: window.getComputedStyle(content).position,
+                        top: window.getComputedStyle(content).top,
+                        left: window.getComputedStyle(content).left,
+                        zIndex: window.getComputedStyle(content).zIndex,
+                        visibility: window.getComputedStyle(content).visibility,
+                        opacity: window.getComputedStyle(content).opacity
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
